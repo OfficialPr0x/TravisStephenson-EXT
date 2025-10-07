@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GHL Attribution Test Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+    h1 { color: #2563eb; }
+    .test-link { display: block; margin: 10px 0; padding: 10px; background: #f3f4f6; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>GHL Attribution Test Page</h1>
+  <p>Use the links below to test attribution data capture:</p>
+  
+  <a href="?utm_source=facebook&utm_medium=cpc&utm_campaign=summer_sale&utm_content=image_ad&utm_term=buy+now" class="test-link">
+    Test Facebook Ad Campaign
+  </a>
+  
+  <a href="?utm_source=google&utm_medium=cpc&utm_campaign=product_launch&utm_content=search_ad&utm_term=product+features" class="test-link">
+    Test Google Ad Campaign
+  </a>
+  
+  <a href="?utm_source=linkedin&utm_medium=social&utm_campaign=lead_gen&utm_content=carousel&utm_term=learn+more" class="test-link">
+    Test LinkedIn Ad Campaign
+  </a>
+  
+  <a href="?utm_source=tiktok&utm_medium=video&utm_campaign=brand_awareness&utm_content=viral_post&utm_term=trending" class="test-link">
+    Test TikTok Ad Campaign
+  </a>
+  
+  <div id="utm-display" style="margin-top: 30px; padding: 15px; background: #e0e7ff; border-radius: 8px;">
+    <h2>Current UTM Parameters:</h2>
+    <pre id="utm-data">None</pre>
+  </div>
+  
+  <script>
+    // Display current UTM parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmParams = {};
+    
+    ['source', 'medium', 'campaign', 'term', 'content'].forEach(param => {
+      const value = urlParams.get(`utm_${param}`);
+      if (value) utmParams[`utm_${param}`] = value;
+    });
+    
+    document.getElementById('utm-data').textContent = 
+      Object.keys(utmParams).length ? 
+      JSON.stringify(utmParams, null, 2) : 
+      "No UTM parameters found";
+  </script>
+</body>
+</html> 

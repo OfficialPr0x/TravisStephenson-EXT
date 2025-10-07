@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GHL Attribution Overlay</title>
+  <style>
+    :root {
+      --ghl-primary: #1a73e8;
+      --ghl-primary-dark: #1558b7;
+      --ghl-secondary: #34a853;
+      --ghl-error: #ea4335;
+      --ghl-warning: #fbbc05;
+      --ghl-text: #202124;
+      --ghl-text-secondary: #5f6368;
+      --ghl-background: #ffffff;
+      --ghl-background-secondary: #f8f9fa;
+      --ghl-border: #dadce0;
+      --ghl-shadow: rgba(60, 64, 67, 0.3);
+    }
+
+    .dark {
+      --ghl-primary: #8ab4f8;
+      --ghl-primary-dark: #669df6;
+      --ghl-secondary: #81c995;
+      --ghl-error: #f28b82;
+      --ghl-warning: #fdd663;
+      --ghl-text: #e8eaed;
+      --ghl-text-secondary: #9aa0a6;
+      --ghl-background: #202124;
+      --ghl-background-secondary: #292a2d;
+      --ghl-border: #3c4043;
+      --ghl-shadow: rgba(0, 0, 0, 0.5);
+    }
+    
+    body {
+      width: 350px;
+      min-height: 400px;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      background-color: var(--ghl-background);
+      color: var(--ghl-text);
+    }
+
+    /* Loading state */
+    .loading-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 400px;
+      flex-direction: column;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(0, 0, 0, 0.1);
+      border-radius: 50%;
+      border-top-color: var(--ghl-primary);
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="popup-root">
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+  </div>
+</body>
+</html> 
